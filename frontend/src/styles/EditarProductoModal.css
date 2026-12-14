@@ -1,0 +1,249 @@
+
+/* Fondo oscuro que cubre toda la pantalla */
+.modal-fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.65);
+    overflow-y: auto;
+}
+
+/* Ventana principal */
+.modal-editar-producto {
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+}
+
+/* Cabecera */
+.modal-editar-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.modal-editar-cabecera h2 {
+    margin: 0;
+    font-size: 23px;
+    color: #222;
+}
+
+.modal-editar-cabecera button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #f0f0f0;
+    color: #333;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.modal-editar-cabecera button:hover {
+    background: #e1e1e1;
+}
+
+/* Formulario */
+.formulario-editar-producto {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.formulario-editar-producto label {
+    margin-top: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.formulario-editar-producto input,
+.formulario-editar-producto textarea,
+.formulario-editar-producto select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.formulario-editar-producto input:focus,
+.formulario-editar-producto textarea:focus,
+.formulario-editar-producto select:focus {
+    border-color: #333;
+}
+
+.formulario-editar-producto textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Secciones de fotografías */
+.seccion-imagenes-editar {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.seccion-imagenes-editar h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    color: #222;
+}
+
+.seccion-imagenes-editar p {
+    color: #666;
+    font-size: 13px;
+    margin: 8px 0 14px;
+}
+
+/* Cuadrícula de fotografías */
+.imagenes-editar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 130px));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+/* Cada fotografía */
+.imagen-editar-item {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #f1f2f4;
+    border: 1px solid #ddd;
+}
+
+.imagen-editar-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Botón para quitar fotografías */
+.imagen-editar-item button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 27px;
+    height: 27px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(220, 40, 40, 0.9);
+    color: white;
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.imagen-editar-item button:hover {
+    background: #b91c1c;
+}
+
+/* Selector de archivos */
+.seccion-imagenes-editar input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+    border: 1px dashed #aaa;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 13px;
+}
+
+/* Mensajes de error */
+.modal-editar-producto .mensaje-error {
+    margin-top: 18px;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+/* Botones inferiores */
+.modal-editar-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.modal-editar-acciones button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modal-editar-acciones button:first-child {
+    background: #e5e5e5;
+    color: #333;
+}
+
+.modal-editar-acciones button:last-child {
+    background: #222;
+    color: white;
+}
+
+.modal-editar-acciones button:hover:not(:disabled) {
+    opacity: 0.85;
+}
+
+.modal-editar-producto button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Adaptación a móviles */
+@media (max-width: 600px) {
+    .modal-fondo {
+        align-items: flex-start;
+        padding: 10px;
+    }
+
+    .modal-editar-producto {
+        padding: 18px;
+        max-height: 95vh;
+    }
+
+    .modal-editar-cabecera h2 {
+        font-size: 20px;
+    }
+
+    .imagenes-editar-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .modal-editar-acciones {
+        flex-direction: column-reverse;
+    }
+
+    .modal-editar-acciones button {
+        width: 100%;
+    }
+}
